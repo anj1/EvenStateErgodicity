@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title{A parity obstruction to complete ergodicity\\
+in even-state one-way cellular automata}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Shiraishi and Takesue~\cite[Section~8]{ST} ask whether a boundary-driven
+semi-infinite reversible cellular automaton of the form in their
+Section~2.2 can be ergodic with an even number of states. The first
+three sites already give an obstruction.
+
+\begin{theorem}
+Let \(A\) be a finite alphabet of even cardinality \(k\ge 2\).
+For any permutation \(b\) of \(A\) and any family of permutations
+\((\pi_a)_{a\in A}\) of \(A\), the update
+\[
+  F(x,y,z)=\bigl(b(x),\pi_x(y),\pi_y(z)\bigr)
+\]
+is an even permutation of \(A^3\) and has at least two orbits.
+In particular, no rule of the form in \cite[Section~2.2]{ST} is
+completely ergodic for even \(k\).
+\end{theorem}
+
+\begin{proof}
+Define three permutations of \(A^3\) by
+\[
+  \begin{aligned}
+    T_1(x,y,z)&=(b(x),y,z),\\
+    T_2(x,y,z)&=(x,\pi_x(y),z),\\
+    T_3(x,y,z)&=(x,y,\pi_y(z)).
+  \end{aligned}
+\]
+Then \(F=T_1\circ T_2\circ T_3\). In this order, each interior
+update uses the original state of its left neighbour.
+
+Fixing \(y,z\) in \(T_1\) gives \(k^2\) disjoint copies of \(b\).
+Fixing \(x,z\) in \(T_2\) gives a copy of \(\pi_x\), repeated over
+the \(k\) choices of \(z\). Fixing \(x,y\) in \(T_3\) gives a copy
+of \(\pi_y\), repeated over the \(k\) choices of \(x\). Thus
+\begin{align*}
+  \sgn(T_1)&=\sgn(b)^{k^2}=1,\\
+  \sgn(T_2)&=\prod_{x\in A}\sgn(\pi_x)^k=1,\\
+  \sgn(T_3)&=\prod_{y\in A}\sgn(\pi_y)^k=1,
+\end{align*}
+since \(k\) is even. By multiplicativity, \(\sgn(F)=1\).
+A cycle on all \(k^3\) triples would have sign
+\((-1)^{k^3-1}=-1\), so every orbit of \(F\) has length less than
+\(k^3\).
+
+In the semi-infinite automaton, equations (8) and (9) of \cite{ST}
+give exactly \(F\) on the first three sites, with \(b=\pi_B\).
+If the initial triple lies on an orbit of length \(L\), this triple
+repeats every \(L\) steps, and so does its third coordinate.
+The least period at site~3 is therefore at most \(L<k^3\).
+Ergodicity in the sense of \cite[Section~2.2]{ST} requires least
+period \(k^3\) at site~3. This rules out complete ergodicity for
+every even \(k\), for every allowed boundary cycle.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ST}
+N.~Shiraishi and S.~Takesue,
+\emph{Complete Ergodicity in One-Dimensional Reversible Cellular Automata},
+J. Stat. Phys. \textbf{192}, article 165 (2025).
+\href{https://doi.org/10.1007/s10955-025-03529-3}{doi:10.1007/s10955-025-03529-3}.
+\end{thebibliography}
+
+\end{document}
